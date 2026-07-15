@@ -1,0 +1,18 @@
+services:
+  - type: static_site
+    name: ai-bdojo-frontend
+    staticPublishPath: ./frontend
+    buildCommand: echo "No build required - static site"
+    headers:
+      - path: "/*"
+        name: "Content-Security-Policy"
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://ai-bdojo.onrender.com; base-uri 'self'; form-action 'self'"
+      - path: "/*"
+        name: "X-Content-Type-Options"
+        value: "nosniff"
+      - path: "/*"
+        name: "X-Frame-Options"
+        value: "SAMEORIGIN"
+      - path: "/*"
+        name: "X-XSS-Protection"
+        value: "1; mode=block"
