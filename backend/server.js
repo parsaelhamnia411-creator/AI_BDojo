@@ -36,6 +36,15 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Content Security Policy header — restricts resource loading to trusted sources
+app.use((req, res, next) => {
+  res.setHeader(
+    "Content-Security-Policy",
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:"
+  );
+  next();
+});
+
 app.get("/api/health", (req, res) => {
   res.json({ ok: true });
 });
