@@ -1,0 +1,16 @@
+{
+  "name": "global-market-fit-backend",
+  "version": "1.0.0",
+  "description": "Backend for Global Market Fit - AI-powered market analysis for startups expanding between Australia and Japan",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^2.11.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
+  }
+}

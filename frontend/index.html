@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Market Fit — AU ⇄ JP Market Analysis</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- marked renders the streamed markdown; DOMPurify sanitizes it before it
+       touches the DOM (the LLM output is untrusted input). -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">Global Market Fit</h1>
+      <p class="tagline">AI-powered market analysis for startups expanding between Australia and Japan</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Dismissible error banner (hidden by default) -->
+    <div id="error-banner" class="error-banner" hidden role="alert">
+      <span id="error-message"></span>
+      <button id="error-dismiss" class="error-dismiss" aria-label="Dismiss error">&times;</button>
+    </div>
+
+    <!-- Input card -->
+    <section class="card input-card">
+      <label for="description" class="field-label">Describe your startup</label>
+      <textarea
+        id="description"
+        maxlength="1000"
+        rows="6"
+        placeholder="What does your startup do? Who are your customers? What traction do you have so far? (e.g. 'We're a Sydney-based B2B SaaS that automates payroll compliance for construction firms, 40 paying customers, $500k ARR...')"
+      ></textarea>
+      <div class="input-meta">
+        <span id="char-counter" class="char-counter">0 / 1000</span>
+      </div>
+
+      <div class="controls-row">
+        <div class="segmented" role="radiogroup" aria-label="Expansion direction">
+          <button type="button" class="segment active" data-direction="AU_TO_JP" aria-pressed="true">
+            Australia → Japan
+          </button>
+          <button type="button" class="segment" data-direction="JP_TO_AU" aria-pressed="false">
+            Japan → Australia
+          </button>
+        </div>
+        <button id="analyze-btn" class="analyze-btn" type="button">Analyze</button>
+      </div>
+    </section>
+
+    <!-- Skeleton loader shown while waiting for the first streamed token -->
+    <section id="skeleton" class="card skeleton-card" hidden aria-hidden="true">
+      <div class="skeleton-line w-40"></div>
+      <div class="skeleton-line w-90"></div>
+      <div class="skeleton-line w-80"></div>
+      <div class="skeleton-line w-60"></div>
+      <div class="skeleton-line w-85"></div>
+      <div class="skeleton-line w-50"></div>
+    </section>
+
+    <!-- Report card: streamed markdown is rendered here -->
+    <section id="report-card" class="card report-card" hidden>
+      <div class="report-header">
+        <h2 class="report-title">Global Market Fit Report</h2>
+        <span id="report-direction" class="report-direction-chip"></span>
+      </div>
+      <div id="report-body" class="report-body"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Reports are AI-generated and indicative only — validate findings before making market-entry decisions.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
