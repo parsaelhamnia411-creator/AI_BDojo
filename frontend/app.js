@@ -4,7 +4,7 @@
  * + ReadableStream), re-rendering the accumulated markdown on every chunk.
  */
 
-const API_BASE = "http://localhost:3001";
+const API_BASE = "https://ai-bdojo.onrender.com";
 
 const els = {
   description: document.getElementById("description"),
